@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <h2 class="title">Random Emoji Generator</h2>
+        <div class="emoji" id="emoji">Click</div>
+        <p id="des"></p>
+
+    </div>
+</body>
+<script type="text/javascript">
+    let emoji=document.getElementById('emoji');
+     let des=document.getElementById('des');
+    let result;
+    async function fetchemoji() {
+        let res = await fetch('https://emoji-api.com/emojis?access_key=1718814007d551b48f7c07e9a791d6f1da440896');
+        result= await res.json();
+        console.log(result);
+        
+    }
+    fetchemoji()
+    emoji.addEventListener('click',()=>{
+        let randnum= Math.floor(Math.random() * result.length)
+        let description=result[randnum].unicodeName.split('.');
+        let des2=description[1].substring(2,description[1].length)
+        emoji.innerHTML=result[randnum].character
+        des.innerHTML=des2
+    })
+</script>
+</html>
